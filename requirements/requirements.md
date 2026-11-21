@@ -40,14 +40,8 @@
 
 ### (2) - Functional Requirements
 
-<Dummy FR for ease of use>
-#### BK-FR-0 - []
 
-- **FR Statment:**
 
-- **Traces to:**
-
-- **Priority:**
 
 #### BK-FR-01 - NFL Data Retrieval
 
@@ -105,6 +99,86 @@
 
 - **Priority:** MVP
 
+#### BK-FR-08 - Matchup Pages
+
+- **FR Statement:** Ball Knowledge Bulletin shall store pages for each matchup in a given week, with information regarding the matchup available to the user.
+
+- **Traces to:** D30
+
+- **Priority:** MVP
+
+#### BK-FR-09 - Team Matchup Threads
+
+- **FR Statement:** Ball Knowledge Bulletin shall store an interactive thread on each matchup page such that the user can send messages to other users, and receive messages from other users. 
+
+- **Traces to:** D31
+
+- **Priority:** MVP
+
+#### BK-FR-10 - Matchup Thread Limited Persistence
+
+- **FR Statement:** On Ball Knowledge Bulletin, Matchup Threads and Thread Messages shall persist only as long as the matchup is present.
+
+- **Traces to:** D32
+
+- **Priority:** Optional
+
+#### BK-FR-11 - Matchup Thread Messages
+
+- **FR Statement:** On Ball Knowledge Bulletin, Team Matchup Thread Messages shall be stored uniquely with their associate user timestamp as well as Matchup; these Messages shall remain retrievable even after the user returns to the thread.
+
+- **Traces to:** D33
+
+- **Priority:** MVP
+
+#### BK-FR-12 - Team Matchup Thread Message Priority
+
+- **FR Statement:** Ball Knowledge Bulletin shall display Team Matchup Thread Messages in order of message priority, where message with more 'credit/favor' appear towards the top of the Team Matchup Thread.
+
+- **Traces to:** D34
+
+- **Priority:** Optional
+
+#### BK-FR-13 - User Identification
+
+- **FR Satement:** Ball Knowledge Bulletin shall uniquely identify users such that they can login, register, and be identified for purposes of interacting with Team Matchup Threads.
+
+- **Traces to:** D40
+
+- **Priority:** MVP
+
+#### BK-FR-14 - User Favorite Team Selection & Representation
+
+- **FR Statement:** Ball Knowledge Bulletin shall enable the users to select one of the stored Teams as their favorite, and represent that along side with their user identification.
+
+- **Traces to:** D41
+
+- **Priority:** Optional
+
+#### BK-FR-15 - User Accessibility of Team Matchup Data on Team Matchup Page
+
+* **FR Statement:** Ball Knowledge Bulletin shall make Team Matchup Data on the Team Matchup Page available to all registered users.
+
+* **Traces to:** D42
+
+* **Priority:** MVP
+
+#### BK-FR-16 - User Matchup Thread Participation
+
+- **FR Statement:** Ball Knowledge shall make each Team Matchup Thread available to all registered users such that each user can view and participate in the thread.
+
+- **Traces to:** D43
+
+- **Priority:** MVP
+
+#### BK-FR-17 - Personalized User Dashboard
+
+- **FR Statement:** Ball Knowledge shall display each registered user's dashboard according to their personalization preferences.
+
+- **Traces to:** D44
+
+- **Priority:** Optional
+
 ---
 
 ### (3) - Non-functional Requirements
@@ -134,6 +208,8 @@
 - **Q-02:** What does it mean for data to be discarded when information is missing, and what shall be done as a result?
 
 - **Q-03:** How should matchups handle Bye-Weeks?
+
+- **Q-04:** What should be the exact formula for message priority?
 
 #### Assumptions
 
