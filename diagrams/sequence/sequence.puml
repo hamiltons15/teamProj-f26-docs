@@ -1,0 +1,147 @@
+@startuml
+title Ball Knowledge Bulletin - Sequence Diagram
+
+autonumber
+
+actor User
+participant "React Frontend" as R_Frontend
+participant "Express / Node.js Backend" as E_N_Backend
+participant "MongoDB Database" as DB
+participant "External NFL API" as NFL
+participant "Socket.IO Server" as Socket
+actor "Other Registered Users" as OtherUsers
+
+== 1. User Authentication ==
+
+User -> R_Frontend: Open BKB
+R_Frontend --> User: Display Login / Registration
+
+alt User Registration
+    User --> R_Frontend: Enter Registration Information
+    R_Frontend -> E_N_Backend: POST /api/auth/register
+    E_N_Backend -> DB: Check Existing Account
+    DB --> E_N_Backend: Account Search Result
+
+    alt Account Already Exists
+        E_N_Backend -> R_Frontend: Registration Error
+        R_Frontend -> User: Display Error Message
+    else Registration Valid
+        E_N_Backend -> DB: Create User Account
+        DB --> E_N_Backend: Account Created
+        E_N_Backend --> R_Frontend: Return Authentication Token
+        R_Frontend --> User: Display Dashboard
+    end
+
+else Registered User Login
+    User -> R_Frontend: Submit Login Credentials
+    R_Frontend -> E_N_Backend: POST /api/auth/login
+    E_N_Backend -> DB: Retrieve User Account
+    DB --> E_N_Backend: Return Account Information
+    E_N_Backend -> E_N_Backend: Verify Credentials
+
+    alt Invalid Credentials
+        E_N_Backend --> R_Frontend: Authentication Error
+        R_Frontend --> User: Display Error Message
+    else Valid Credentials
+        E_N_Backend --> R_Frontend: Return Authentication Token
+        R_Frontend --> User: Display Dashboard
+    end
+end
+
+== 2. User Team Selection ==
+
+User -> R_Frontend: Select NFL Team Affiliation
+R_Frontend -> E_N_Backend: PUT /api/users/team
+E_N_Backend -> E_N_Backend: Validate Authentication
+E_N_Backend -> DB: Update User Team
+DB --> E_N_Backend: Confirm Update
+E_N_Backend --> R_Frontend: Return Updated User Preferences
+R_Frontend --> User: Display Selected Team
+
+== 3. Retrieve Sports Dashboard ==
+
+R_Frontend -> E_N_Backend: GET /api/dashboard
+E_N_Backend -> E_N_Backend: Validate Authentication
+E_N_Backend -> DB: Retrieve User Preferences
+DB --> E_N_Backend: Return Selected Teams
+
+E_N_Backend -> DB: Retrieve NFL Teams and Matchups
+DB --> E_N_Backend: Return Stored Sports Data
+
+alt Sports Data Requires Refresh
+    E_N_Backend -> NFL: Request NFL Teams, Schedule, and Scores
+    NFL --> E_N_Backend: Return Available NFL Data
+    E_N_Backend -> E_N_Backend: Validate and Process Sports Data
+    E_N_Backend -> DB: Store Updated Sports Data
+    DB --> E_N_Backend: Confirm Storage
+else Stored Sports Data Is Current
+    E_N_Backend -> E_N_Backend: Use Existing Sports Data
+end
+
+E_N_Backend -> E_N_Backend: Prioritize Previously Selected Team Matchups
+E_N_Backend --> R_Frontend: Return Personalized Dashboard Data
+R_Frontend --> User: Display NFL Dashboard
+
+== 4. Open Matchup and Discussion Thread ==
+
+User -> R_Frontend: Select NFL Matchup
+R_Frontend -> E_N_Backend: GET /api/matchups/{id}
+E_N_Backend -> DB: Retrieve Matchup Information
+DB --> E_N_Backend: Return Matchup Data
+E_N_Backend --> R_Frontend: Return Matchup Information
+R_Frontend --> User: Display Matchup Page
+
+R_Frontend -> E_N_Backend: GET /api/matchups/{id}/messages
+E_N_Backend -> DB: Retrieve Matchup Message History
+DB --> E_N_Backend: Return Stored Messages
+E_N_Backend --> R_Frontend: Return Message History
+R_Frontend --> User: Display Discussion Thread
+
+== 5. Join Real-Time Discussion ==
+
+R_Frontend -> Socket: Connect Using Authentication Token
+Socket -> Socket: Validate User Authentication
+
+alt Authentication Successful
+    R_Frontend -> Socket: Join Matchup Room
+    Socket -> Socket: Verify Matchup Thread Availability
+    Socket --> R_Frontend: Confirm Room Membership
+    Socket --> OtherUsers: Notify Room of New Participant
+
+else Authentication Failed
+    Socket --> R_Frontend: Reject Connection
+end
+
+== 6. Send and Receive Messages ==
+
+User -> R_Frontend: Submit Message
+R_Frontend -> Socket: Send Message (Matchup ID, Content)
+
+Socket -> Socket: Validate User and Message
+Socket -> DB: Verify Matchup Thread Status
+DB --> Socket: Return Thread Status
+
+alt Thread Open and Message Valid
+    Socket -> DB: Store Message with User, Timestamp, and Matchup ID
+    DB --> Socket: Confirm Message Storage
+
+    Socket --> R_Frontend: Confirm Message Sent
+    Socket --> OtherUsers: Broadcast New Message
+    R_Frontend --> User: Display New Message
+    OtherUsers --> OtherUsers: Display Received Message
+
+else Thread Closed or Message Invalid
+    Socket --> R_Frontend: Reject Message
+    R_Frontend --> User: Display Error Message
+end
+
+== 7. Return to Discussion Thread ==
+
+User -> R_Frontend: Reopen Matchup Discussion
+R_Frontend -> E_N_Backend: GET /api/matchups/{id}/messages
+E_N_Backend -> DB: Retrieve Persistent Message History
+DB --> E_N_Backend: Return Stored Messages
+E_N_Backend --> R_Frontend: Return Message History
+R_Frontend --> User: Display Previous Messages
+
+@enduml
