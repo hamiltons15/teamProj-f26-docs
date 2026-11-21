@@ -38,10 +38,23 @@
 
 ---
 
-### (2) - Functional Requirements
+###### (2) - Functional Requirements
 
+The following functional requirements define and outline the observable behaviors that *Ball Knowledge Bulletin* shall perform and exhibit. Each requirement is sourced from, ordered by, and in agreement with the deliverables defined in Section **(4)** of the Statement of Work, i.e. D10–D44. In defining these functional requirements, each application deliverable is recognized and further fleshed-out by at least one functional requirement.
 
+Each of the following functional requirements consists of the following:
 
+- **FR Statement:** This is the explicit promise that the system will uphold, such that this promise can be evaluated as either satisfactory or non-satisfactory.
+
+- **Traces to:** This is how the functional requirement will remain accountable through its traceability to its source-deliverable(s).
+
+- **Priority:** This is how we will determine the implications of a satisfactory or non-satisfactory fulfillment of the FR Statement; this will happen in one of two ways:
+  
+  - **Minimum Viable Product (MVP):** in this case, requirements must be satisfied for the project to be accepted.
+  
+  - **Optional:** in this case, requirements may be deferred should they interfere with implementation of MVP-priority functional requirements, testing, or verification.
+
+Where a requirement references an unresolved question (e.g. Q-05), the referenced detail shall be determined in Section **(5)** prior to implementation of said requirement.
 
 #### BK-FR-01 - NFL Data Retrieval
 
@@ -101,7 +114,7 @@
 
 #### BK-FR-08 - Matchup Pages
 
-- **FR Statement:** Ball Knowledge Bulletin shall store pages for each matchup in a given week, with information regarding the matchup available to the user.
+- **FR Statement:** Ball Knowledge Bulletin shall provide a unique page for each Matchup, reachable by its identifier, with information regarding the Matchup available to the user.
 
 - **Traces to:** D30
 
@@ -109,7 +122,7 @@
 
 #### BK-FR-09 - Team Matchup Threads
 
-- **FR Statement:** Ball Knowledge Bulletin shall store an interactive thread on each matchup page such that the user can send messages to other users, and receive messages from other users. 
+- **FR Statement:** Ball Knowledge Bulletin shall provide exactly one thread on each Matchup page, such that messages sent in one Matchup's thread do not appear in another Matchup's thread.
 
 - **Traces to:** D31
 
@@ -117,15 +130,15 @@
 
 #### BK-FR-10 - Matchup Thread Limited Persistence
 
-- **FR Statement:** On Ball Knowledge Bulletin, Matchup Threads and Thread Messages shall persist only as long as the matchup is present.
+- **FR Statement:** Ball Knowledge Bulletin shall open each Matchup Thread a defined period before its Matchup, keep it open during the Matchup, and close it a defined period after the Matchup ends, as defined in Q-05.
 
 - **Traces to:** D32
 
-- **Priority:** Optional
+- **Priority:** MVP
 
 #### BK-FR-11 - Matchup Thread Messages
 
-- **FR Statement:** On Ball Knowledge Bulletin, Team Matchup Thread Messages shall be stored uniquely with their associate user timestamp as well as Matchup; these Messages shall remain retrievable even after the user returns to the thread.
+- **FR Statement:** On Ball Knowledge Bulletin, Team Matchup Thread Messages shall be stored uniquely with their associated user, timestamp, and Matchup; these Messages shall remain retrievable even after the user returns to the thread.
 
 - **Traces to:** D33
 
@@ -133,7 +146,7 @@
 
 #### BK-FR-12 - Team Matchup Thread Message Priority
 
-- **FR Statement:** Ball Knowledge Bulletin shall display Team Matchup Thread Messages in order of message priority, where message with more 'credit/favor' appear towards the top of the Team Matchup Thread.
+- **FR Statement:** Ball Knowledge Bulletin shall display Team Matchup Thread Messages in order of message priority, as defined in Q-04.
 
 - **Traces to:** D34
 
@@ -141,7 +154,7 @@
 
 #### BK-FR-13 - User Identification
 
-- **FR Satement:** Ball Knowledge Bulletin shall uniquely identify users such that they can login, register, and be identified for purposes of interacting with Team Matchup Threads.
+- **FR Statement:** Ball Knowledge Bulletin shall uniquely identify users such that they can register, login, and be identified for purposes of interacting with Team Matchup Threads; login attempts with invalid credentials shall be rejected.
 
 - **Traces to:** D40
 
@@ -149,23 +162,23 @@
 
 #### BK-FR-14 - User Favorite Team Selection & Representation
 
-- **FR Statement:** Ball Knowledge Bulletin shall enable the users to select one of the stored Teams as their favorite, and represent that along side with their user identification.
+- **FR Statement:** Ball Knowledge Bulletin shall enable users to select one of the stored Teams as their favorite, and represent that alongside their user identification.
 
 - **Traces to:** D41
 
-- **Priority:** Optional
+- **Priority:** MVP
 
 #### BK-FR-15 - User Accessibility of Team Matchup Data on Team Matchup Page
 
-* **FR Statement:** Ball Knowledge Bulletin shall make Team Matchup Data on the Team Matchup Page available to all registered users.
+- **FR Statement:** Ball Knowledge Bulletin shall make Team Matchup Data on the Team Matchup Page available to all registered users.
 
-* **Traces to:** D42
+- **Traces to:** D42
 
-* **Priority:** MVP
+- **Priority:** MVP
 
 #### BK-FR-16 - User Matchup Thread Participation
 
-- **FR Statement:** Ball Knowledge shall make each Team Matchup Thread available to all registered users such that each user can view and participate in the thread.
+- **FR Statement:** Ball Knowledge Bulletin shall make each open Team Matchup Thread available to all registered users such that each user can view, send, and receive messages, with new messages appearing without a page refresh.
 
 - **Traces to:** D43
 
@@ -173,11 +186,11 @@
 
 #### BK-FR-17 - Personalized User Dashboard
 
-- **FR Statement:** Ball Knowledge shall display each registered user's dashboard according to their personalization preferences.
+- **FR Statement:** Ball Knowledge Bulletin shall display each registered user's dashboard with scores, results, and upcoming Matchups, prioritizing Matchups involving their favorite Team.
 
 - **Traces to:** D44
 
-- **Priority:** Optional
+- **Priority:** MVP
 
 ---
 
@@ -210,6 +223,10 @@
 - **Q-03:** How should matchups handle Bye-Weeks?
 
 - **Q-04:** What should be the exact formula for message priority?
+
+- **Q-05:** How long before and after a Matchup shall its thread be open, and shall the thread follow the scheduled or actual game time if a game is delayed?
+
+- **Q-06:** Should we consider making the matchup pages (barring thread participation) available to non-registered users?
 
 #### Assumptions
 
