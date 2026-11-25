@@ -217,6 +217,7 @@ Where a requirement references an unresolved question (e.g. Q-05), the reference
 #### Unresolved Questions
 
 - **Q-01:** How long shall stored NFL data be considered current before it is retrieved again (from the data source), and does this differ between team, schedule, and score data?
+  - **Proposed Resolution:** Stored NFL data shall be retrieved again upon application startup and once daily thereafter. Team, schedule, and score data share this refresh period, as schedule and score data are retrieved together from the same data source. Consequently, scores are not updated live and may be up to one day old.
 
 - **Q-02:** What does it mean for data to be discarded when information is missing, and what shall be done as a result?
 
@@ -233,6 +234,8 @@ Where a requirement references an unresolved question (e.g. Q-05), the reference
 - **A-01:** Only the NFL regular season is supported; postseason Matchups are excluded.
 
 - **A-02:** The ESPN Public API remains available and its response format remains unchanged for the duration of the project.
+
+- **A-03:** *(Proposed)* The current NFL week rolls over to the following week every Tuesday at 3:00 AM Eastern Time, such that the previous week's Matchups (Thursday through Monday) have concluded before the rollover.
 
 ---
 
