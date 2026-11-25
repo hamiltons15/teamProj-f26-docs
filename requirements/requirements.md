@@ -34,11 +34,11 @@
 
 #### External Systems:
 
-...
+- **ESPN Public API:** The external sports data endpoint from which *Ball Knowledge Bulletin* retrieves NFL team, schedule, and score data (BK-FR-01). The API is publicly accessible, requires no authentication, and is undocumented by ESPN.
 
 ---
 
-###### (2) - Functional Requirements
+### (2) - Functional Requirements
 
 The following functional requirements define and outline the observable behaviors that *Ball Knowledge Bulletin* shall perform and exhibit. Each requirement is sourced from, ordered by, and in agreement with the deliverables defined in Section **(4)** of the Statement of Work, i.e. D10–D44. In defining these functional requirements, each application deliverable is recognized and further fleshed-out by at least one functional requirement.
 
@@ -231,6 +231,8 @@ Where a requirement references an unresolved question (e.g. Q-05), the reference
 #### Assumptions
 
 - **A-01:** Only the NFL regular season is supported; postseason Matchups are excluded.
+
+- **A-02:** The ESPN Public API remains available and its response format remains unchanged for the duration of the project.
 
 ---
 
