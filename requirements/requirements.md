@@ -196,11 +196,21 @@ Where a requirement references an unresolved question (e.g. Q-05), the reference
 
 ### (3) - Non-functional Requirements
 
-#### BK-NFR-0..
+#### BK-NFR-01 - Message Length
 
-[Include Non-Functional Reqs Here]
+- **NFR Statement:** Ball Knowledge Bulletin shall reject Team Matchup Thread Messages that are empty or exceed 500 characters once leading and trailing whitespace is removed.
 
+- **Traces to:** D33, BK-FR-11
 
+- **Priority:** MVP
+
+#### BK-NFR-02 - Message History Paging
+
+- **NFR Statement:** Ball Knowledge Bulletin shall retrieve Team Matchup Thread Messages in pages of no more than 100 Messages, newest first, such that retrieving a page does not require retrieving the entire thread.
+
+- **Traces to:** D33, BK-FR-11
+
+- **Priority:** MVP
 
 ---
 
@@ -229,6 +239,7 @@ Where a requirement references an unresolved question (e.g. Q-05), the reference
 - **Q-04:** What should be the exact formula for message priority?
 
 - **Q-05:** How long before and after a Matchup shall its thread be open, and shall the thread follow the scheduled or actual game time if a game is delayed?
+    - **Proposed Resolution:** A Matchup Thread opens at the week rollover (A-03) beginning its Matchup's week, and closes at the following week rollover. As a result, a delayed Matchup does not affect its thread's window.
 
 - **Q-06:** Should we consider making the matchup pages (barring thread participation) available to non-registered users?
 
