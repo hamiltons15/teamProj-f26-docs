@@ -34,11 +34,11 @@
 
 #### External Systems:
 
-...
+- **ESPN Public API:** The external sports data endpoint from which *Ball Knowledge Bulletin* retrieves NFL team, schedule, and score data (BK-FR-01). The API is publicly accessible, requires no authentication, and is undocumented by ESPN.
 
 ---
 
-###### (2) - Functional Requirements
+### (2) - Functional Requirements
 
 The following functional requirements define and outline the observable behaviors that *Ball Knowledge Bulletin* shall perform and exhibit. Each requirement is sourced from, ordered by, and in agreement with the deliverables defined in Section **(4)** of the Statement of Work, i.e. D10–D44. In defining these functional requirements, each application deliverable is recognized and further fleshed-out by at least one functional requirement.
 
@@ -217,10 +217,14 @@ Where a requirement references an unresolved question (e.g. Q-05), the reference
 #### Unresolved Questions
 
 - **Q-01:** How long shall stored NFL data be considered current before it is retrieved again (from the data source), and does this differ between team, schedule, and score data?
+  - **Proposed Resolution:** Stored NFL data shall be retrieved again upon application startup and once daily thereafter. Team, schedule, and score data share this refresh period, as schedule and score data are retrieved together from the same data source. Consequently, scores are not updated live and may be up to one day old.
+    - **Status:** Implemented on the `proposal/espn-provider` branch of the code repository, pending team approval.
 
 - **Q-02:** What does it mean for data to be discarded when information is missing, and what shall be done as a result?
+  - **Proposed Resolution:** A retrieved Matchup is discarded, and not stored, when either of its Teams cannot be identified among the stored Teams. Discarded records are not retried until the next scheduled retrieval.
 
 - **Q-03:** How should matchups handle Bye-Weeks?
+  - **Proposed Resolution:** No special handling is required. The data source provides no Matchup for a Team during its bye week, such that a week's schedule simply contains fewer Matchups (e.g. 13 Matchups in Week 11 of the 2026 season).
 
 - **Q-04:** What should be the exact formula for message priority?
 
@@ -231,6 +235,12 @@ Where a requirement references an unresolved question (e.g. Q-05), the reference
 #### Assumptions
 
 - **A-01:** Only the NFL regular season is supported; postseason Matchups are excluded.
+
+- **A-02:** The ESPN Public API remains available and its response format remains unchanged for the duration of the project.
+
+- **A-03:** *(Proposed)* The current NFL week rolls over to the following week every Tuesday at 3:00 AM Eastern Time, such that the previous week's Matchups (Thursday through Monday) have concluded before the rollover.
+
+- **A-04:** *(Proposed)* An NFL season is identified by the year in which it begins; dates in January and February belong to the prior year's season.
 
 ---
 
