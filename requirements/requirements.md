@@ -218,6 +218,11 @@ Where a requirement references an unresolved question (e.g. Q-05), the reference
 
 #### AC-0...
 
+| **Test Evidence ID** | What's Verified? | Expected Result |
+| -------------------- | ---------------- | --------------- |
+| FR-10 - T01          | ...              | ...             |
+| ...                  | ...              | ...             |
+
 [Include Acceptance Criteria Here]
 
 ---
