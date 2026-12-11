@@ -1,0 +1,193 @@
+@startuml
+title Ball Knowledge Bulletin - Sequence Diagram (Version 2)
+autonumber
+actor User
+participant "React Frontend" as React
+participant "Express / Node.js Backend" as API
+participant "Sports Sync Service" as Sync
+database "MongoDB" as DB
+participant "ESPN Public API" as ESPN
+participant "Socket.IO Server" as Socket
+participant "Other Registered User's Client" as Other
+
+== 1. Background Sports Data Synchronization ==
+note over API, Sync: Independent of user dashboard requests
+API -> Sync: Start synchronization after server startup
+loop Startup and every 24 hours
+    Sync -> ESPN: Retrieve NFL teams
+    ESPN --> Sync: Team records
+    Sync -> DB: Upsert teams
+    loop Regular-season weeks 1 through 18
+        Sync -> ESPN: Retrieve weekly scoreboard
+        ESPN --> Sync: Matchup records
+        Sync -> Sync: Map fields and filter unknown team references
+        Sync -> ESPN: Retrieve Week 1 calendar anchor if not cached
+        ESPN --> Sync: Calendar start date
+        Sync -> DB: Upsert matchups and initialize thread windows
+        Sync -> DB: Ensure one thread per saved matchup
+    end
+end
+note over Sync, ESPN: Provider or mapping failures are logged;\nmalformed records may interrupt synchronization.
+
+== 2. User Authentication ==
+User -> React: Open application
+React --> User: Display login / registration
+alt Registration
+    User -> React: Enter registration information
+    React -> API: POST /api/auth/register
+    API -> API: Validate and normalize credentials
+    API -> DB: Check username
+    alt Valid and unique
+        API -> API: Hash password and create JWT
+        API -> DB: Save account
+        API --> React: 201, user and token
+    else Invalid or duplicate
+        API --> React: 400 or 409, error
+    end
+else Login
+    User -> React: Submit credentials
+    React -> API: POST /api/auth/login
+    API -> DB: Find account and password hash
+    API -> API: Verify credentials
+    alt Valid credentials
+        API --> React: 200, user and JWT
+    else Invalid credentials
+        API --> React: 400 or 401, error
+    end
+end
+alt Authentication succeeds
+    React -> React: Save token in sessionStorage
+    React --> User: Open dashboard
+else Authentication fails
+    React --> User: Display error
+end
+opt Restore existing session after refresh
+    React -> API: GET /api/auth/me (Bearer token)
+    API -> API: Validate JWT
+    API -> DB: Find user and favorite team
+    API --> React: User or authentication error
+end
+
+== 3. Dashboard and Favorite Team ==
+React -> API: GET /api/teams
+API -> DB: Retrieve stored teams
+DB --> API: Teams
+API --> React: Team list
+alt No saved week selection
+    React -> API: GET /api/matchups/current
+    API -> DB: Retrieve stored schedule dates
+    API -> API: Resolve current regular-season week
+    API --> React: Season and week, or 503 if unavailable
+else Valid saved selection
+    React -> React: Restore user's selected season and week
+end
+React -> API: GET /api/matchups?season=...&week=...
+API -> DB: Query matchups and populate teams
+DB --> API: Weekly matchups
+API --> React: Matchup list
+React -> React: Prioritize favorite team matchups
+React --> User: Display dashboard
+opt Change favorite team
+    User -> React: Select favorite team
+    React -> API: PUT /api/users/team (Bearer token)
+    API -> API: Validate JWT and input
+    API -> DB: Check user and resolve NFL team
+    alt Valid selection
+        API -> DB: Update authenticated user's favorite team
+        API --> React: Updated user
+        React -> React: Reorder matchups
+    else Invalid selection or authentication
+        API --> React: Error
+        React --> User: Display error
+    end
+end
+
+== 4. Live Score Updates ==
+React -> API: GET /api/matchups/stream (SSE)
+API --> React: Open event stream
+loop Every 10 seconds
+    Sync -> DB: Find qualifying non-final matchup
+    alt Within applicable game window
+        Sync -> ESPN: Retrieve scoreboard for selected season/week
+        ESPN --> Sync: Updated matchup records
+        Sync -> DB: Synchronize matchups
+        opt Records changed
+            Sync -> API: notifyScoreUpdates(season, week)
+            API --> React: SSE season/week notification
+            opt Notification matches selected week
+                React -> API: GET /api/matchups?season=...&week=...
+                API -> DB: Read stored matchups
+                API --> React: Updated matchup list
+                React --> User: Refresh displayed scores
+            end
+        end
+    else No qualifying matchup
+        Sync -> Sync: Skip external live request
+    end
+end
+
+== 5. Open Matchup and Retrieve Discussion ==
+User -> React: Select matchup from dashboard
+React -> React: Set selected matchup from existing data
+React --> User: Display matchup information
+React -> Socket: Connect with JWT in handshake
+Socket -> Socket: Verify JWT and expiration
+Socket -> DB: Check user exists
+alt Valid authenticated connection
+    React -> Socket: matchup:join(matchupId)
+    Socket -> DB: Check user, matchup and thread
+    alt Valid join
+        Socket -> Socket: Leave previous room; join matchup:<id>
+        Socket --> React: Join acknowledgment
+        React -> API: GET /api/matchups/{id}/messages?limit=50 (Bearer token)
+        API -> API: Validate JWT and database readiness
+        API -> DB: Check user, matchup and thread
+        API -> DB: Query newest messages (maximum 100)
+        DB --> API: Messages with user and favorite team
+        API --> React: Message page
+        React -> React: Merge by ID and sort chronologically
+        React --> User: Display discussion history
+    else Invalid join
+        Socket --> React: Join error
+    end
+else Invalid or expired token
+    Socket --> React: Reject connection
+end
+note over React, Socket: Reconnect joins before fetching missed history.\nExpired socket sessions are disconnected.
+
+== 6. Send and Receive Messages ==
+note over React, Other: Other authenticated client has joined the same matchup room.
+User -> React: Submit message
+React -> React: Check readiness, thread window and trimmed length
+React -> API: POST /api/matchups/{id}/messages (Bearer token)
+API -> API: Validate JWT and database readiness
+API -> DB: Check user, matchup and thread
+API -> API: Check stored window and body length (1-500)
+alt Open thread and valid message
+    API -> DB: Save message with thread, user and timestamp
+    DB --> API: Saved message with populated user
+    API -> Socket: Emit matchup:message to matchup:<id>
+    Socket --> React: Persisted message event
+    Socket --> Other: Persisted message event
+    API --> React: 201, persisted message
+    React -> React: Merge HTTP and socket results by message ID
+    React --> User: Display new message
+    Other -> Other: Merge and display message
+else Closed thread, invalid input or unauthorized request
+    API --> React: Error (409, 400, 401 or other applicable status)
+    React --> User: Display error
+end
+
+== 7. Return to Discussion and Load History ==
+User -> React: Reopen matchup
+ref over React, DB, Socket: Repeat authenticated join and history retrieval (Section 5)
+opt Load older messages
+    React -> API: GET /api/matchups/{id}/messages?limit=50&before=...
+    API -> DB: Authorized thread query before message ID
+    DB --> API: Older message page
+    API --> React: Messages
+    React -> React: Merge and sort messages
+end
+React --> User: Display persistent history
+note over User, API: Closed and future threads remain readable for authenticated users.\nNew submissions require opensAt <= now < closesAt.
+@enduml
