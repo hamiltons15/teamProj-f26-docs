@@ -23,7 +23,7 @@ This repository contains the engineering documentation developed throughout the 
 
 | Deliverable | Description |
 | --- | --- |
-| [D00 — Updated Statement of Work](docs/SoW/StatementOfWork-v2.md) | Defines the project purpose, scope, deliverables, responsibilities, schedule, risks, acceptance criteria, and final project changes. |
+| [D00 — Updated Statement of Work](docs/statement-of-work.md) | Defines the project purpose, scope, deliverables, responsibilities, schedule, risks, acceptance criteria, and final project changes. |
 | [Project Gantt Chart](diagrams/gantts/project-gantt.png) | Visual representation of the planned project schedule and milestones. |
 | [D01 — Requirements Engineering](requirements/requirements-v2.md) | Defines functional and non-functional requirements, acceptance criteria, and verification traceability. |
 | [D02 — Diagrams and Analysis](diagrams/sequence/analysis.md) | Describes system interactions, engineering decisions, and requirements traceability. |
@@ -42,6 +42,7 @@ This repository contains the engineering documentation developed throughout the 
 The original documents are retained to preserve the project's engineering history.
 
 - [Original TEAM-02 Statement of Work](docs/SoW/StatementOfWork.md)
+- [Version 2 Statement of Work](docs/SoW/StatementOfWork-v2.md)
 - [Original Requirements Engineering](requirements/requirements.md)
 - [Original Sequence Diagram Source](diagrams/sequence/sequence.puml)
 - [Original Rendered Sequence Diagram](diagrams/sequence/sequence.svg)
