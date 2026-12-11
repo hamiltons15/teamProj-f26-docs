@@ -465,11 +465,11 @@ These decisions describe how the approved MVP was implemented, rather than chang
 - Password hashing and JWT authentication identify users. Favorite team preferences are persisted, and the React dashboard prioritizes matchups involving the selected team.
 - Authenticated HTTP requests submit messages, which are validated and persisted before distribution through Socket.IO matchup rooms. Historical messages remain accessible after threads close.
 - Thread windows use weekly rollover boundaries at Tuesday 3:00 AM Eastern Time. A delayed game extending beyond the fixed closing boundary remains an edge case relative to the original acceptance criteria.
-- Docker Compose provides MongoDB for local development. Full application containerization and cloud deployment were not required by the final course instructions.
+- Docker Compose provides MongoDB for local development. Full application containerization and cloud deployment were not required by the final course instructions. A supplemental local production release was implemented and verified on the containerization development branch, with separate application and MongoDB containers, persistent storage, smoke tests, and image rollback. Public cloud hosting was not verified at the time of this update.
 
 #### Verification and Remaining Limitations
 
-The [verification documentation](Verification/verification.md) records results for code commit `689d21f`: 96 automated tests and 23 reported manual checks passed, the production build succeeded, and stored data verification confirmed 32 NFL teams and 272 regular-season matchups.
+The [verification documentation](Verification/verification.md) records results for code commit `689d21f`: 96 automated tests and 23 reported manual checks passed, the production build succeeded, and stored data verification confirmed 32 NFL teams and 272 regular-season matchups. Supplemental release verification in D03 Section 12 records 97 passing regression tests, six passing release smoke checks, database persistence across container recreation, and successful image rollback for implementation commit `1c23f00`. These supplemental results do not replace the earlier baseline or establish full MVP compliance.
 
 The following limitations remain documented in D01 and D03:
 
