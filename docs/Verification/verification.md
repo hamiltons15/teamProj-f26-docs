@@ -1,8 +1,8 @@
 # Verification Documentation: Ball Knowledge Bulletin
 
-**Course:** CPS 490  
-**Team:** Team 21  
-**Deliverable:** D03  
+**Course:** CPS 490
+**Team:** Team 21
+**Deliverable:** D03
 **Verification Date:** December 10, 2026
 
 ## 1. Overview and Environment
