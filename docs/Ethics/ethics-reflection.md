@@ -103,7 +103,7 @@ Passwords are hashed using bcrypt before being stored in MongoDB. Authentication
 
 Message retrieval and submission require authentication, and message ownership is determined by the authenticated user rather than a user identifier supplied in the message request. Messages must contain between 1 and 500 characters after leading and trailing whitespace is removed, as defined in BK-NFR-01. The backend also rejects attempts to submit messages outside the associated discussion window.
 
-Our real time messaging implementation on the `proposal/matchup-messaging` branch additionally verifies Socket.IO authentication, disconnects expired sessions, and separates connections into matchup specific rooms. These measures are intended to prevent unauthorized participation and unintended message delivery between discussions.
+Our real time messaging implementation additionally verifies Socket.IO authentication, disconnects expired sessions, and separates connections into matchup specific rooms. These measures are intended to prevent unauthorized participation and unintended message delivery between discussions.
 
 However, authentication and input validation do not prevent users from submitting harmful or inappropriate content. Our application does not currently implement content moderation, user reporting, user blocking, or request rate limiting. The documented local deployment also uses HTTP rather than HTTPS.
 
