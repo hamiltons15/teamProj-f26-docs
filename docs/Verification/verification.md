@@ -209,7 +209,7 @@ Of 19 requirements, 15 passed (13 functional and 2 nonfunctional), 3 mandatory f
 
 ## 10. Supporting Evidence
 
-The tables above summarize recorded terminal results and tester observations. The following screenshots supplement manual verification. Static images do not independently establish message delivery without refresh or persistence across refresh; both procedures were performed and confirmed by the tester.
+The tables above summarize recorded terminal results and tester observations. Supporting terminal results are consolidated in [Terminal Verification Evidence](evidence/terminal-verification.txt). This file contains recorded observations and selected response excerpts rather than an original uninterrupted transcript. The following screenshots supplement manual verification. Static images do not independently establish message delivery without refresh or persistence across refresh; both procedures were performed and confirmed by the tester.
 
 | Figure | Evidence | Tests |
 |---|---|---|
