@@ -1,11 +1,11 @@
 # Engineering Requirements - Ball Knowledge Bulletin
 
-**Version:** 2 (finalization candidate, December 10, 2026)
+**Version:** 2 (December 10, 2026)
 **Predecessor:** [Original engineering requirements](requirements.md)
+
 **Implementation baseline:** `689d21f276e7f979fa6bb6f67bdd4eba3b291ad9`
 **Sources:** [Statement of Work](../docs/SoW/StatementOfWork.md), [D03 Verification](../docs/Verification/verification.md), [Terminal evidence](../docs/Verification/evidence/terminal-verification.txt), [Ethics Reflection](../docs/Ethics/ethics-reflection.md).
 
-This version preserves the original requirement statements, identifiers, deliverable mappings and priorities. It completes the missing engineering sections and records implementation and verification limitations without approving scope changes. The original file remains unchanged. The Statement of Work names `requirements.md` for D01; recognition of this version as the submitted artifact requires confirmation.
 
 ---
 
