@@ -1,8 +1,8 @@
 # Engineering Requirements - Ball Knowledge Bulletin
 
-**Version:** 2 (finalization candidate, December 10, 2026)  
-**Predecessor:** [Original engineering requirements](requirements.md)  
-**Implementation baseline:** `689d21f276e7f979fa6bb6f67bdd4eba3b291ad9`  
+**Version:** 2 (finalization candidate, December 10, 2026)
+**Predecessor:** [Original engineering requirements](requirements.md)
+**Implementation baseline:** `689d21f276e7f979fa6bb6f67bdd4eba3b291ad9`
 **Sources:** [Statement of Work](../docs/SoW/StatementOfWork.md), [D03 Verification](../docs/Verification/verification.md), [Terminal evidence](../docs/Verification/evidence/terminal-verification.txt), [Ethics Reflection](../docs/Ethics/ethics-reflection.md).
 
 This version preserves the original requirement statements, identifiers, deliverable mappings and priorities. It completes the missing engineering sections and records implementation and verification limitations without approving scope changes. The original file remains unchanged. The Statement of Work names `requirements.md` for D01; recognition of this version as the submitted artifact requires confirmation.
@@ -64,9 +64,9 @@ Each of the following functional requirements consists of the following:
 - **Traces to:** This is how the functional requirement will remain accountable through its traceability to its source-deliverable(s).
 
 - **Priority:** This is how we will determine the implications of a satisfactory or non-satisfactory fulfillment of the FR Statement; this will happen in one of two ways:
-  
+
   - **Minimum Viable Product (MVP):** in this case, requirements must be satisfied for the project to be accepted.
-  
+
   - **Optional:** in this case, requirements may be deferred should they interfere with implementation of MVP-priority functional requirements, testing, or verification.
 
 Where a requirement references an unresolved question (e.g. Q-05), Section **(5)** records the proposed resolution, implemented behavior and approval status. An implemented resolution does not by itself establish formal team approval.
