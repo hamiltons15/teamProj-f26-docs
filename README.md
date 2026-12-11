@@ -29,6 +29,7 @@ This repository contains the engineering documentation developed throughout the 
 | [D02 — Diagrams and Analysis](diagrams/sequence/analysis.md) | Describes system interactions, engineering decisions, and requirements traceability. |
 | [D03 — Verification Documentation](docs/Verification/verification.md) | Documents testing procedures, expected and actual results, verification evidence, and known limitations. |
 | [D04 — Ethics Reflection](docs/Ethics/ethics-reflection.md) | Evaluates the ethical impacts of the application and associated mitigation strategies. |
+| [D05 — Integrated Application and Setup](https://github.com/UD-CPS490-26F/cps490-26f-team21-code/blob/main/README.md) | Application setup, development workflow, testing, and containerized release instructions following integration of the release proposal. See D03 for verification results and limitations. |
 
 ## Editable and Rendered Diagrams
 

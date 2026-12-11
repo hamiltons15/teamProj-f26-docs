@@ -229,3 +229,44 @@ The tables above summarize recorded terminal results and tester observations. Su
 - [Engineering Requirements](../../requirements/requirements.md)
 - [Ethics Reflection](../Ethics/ethics-reflection.md)
 - Application source commit: `689d21f276e7f979fa6bb6f67bdd4eba3b291ad9`
+
+## 12. Containerized Release Verification — December 11, 2026
+
+This supplemental verification applies to code branch `dev/containerization-deployment`, implementation commit `1c23f00` (README-only follow-up `6161573`). Sections 1–11 retain the earlier main-branch baseline results.
+
+Environment: Ubuntu VM, Node.js 24.22.0, npm 11.19.1, Docker 29.1.3, Compose 2.40.3, linux/amd64. The release uses a separate MongoDB 8 container and named volume, with the application available at http://127.0.0.1:8080.
+
+| ID | Procedure | Expected | Actual | Status |
+|---|---|---|---|---|
+| REL-01 | Approve bcrypt 6.0.0 installation script and run strict npm installation | Installation succeeds | Passed | Pass |
+| REL-02 | Run regression suite and production build | All tests and build succeed | 97 tests passed; build succeeded | Pass |
+| REL-03 | Run production dependency audit | No reported vulnerabilities | 0 reported | Pass |
+| REL-04 | Build and start release with Compose | Both services healthy | Both healthy; initial build 16.3 s | Pass |
+| REL-05 | Run deploy/smoke.mjs | Six checks pass | 6/6 passed | Pass |
+| REL-06 | Register, log in, select favorite team and open discussion | Core browser functions available | Two test accounts and three messages recorded; history visible after login | Pass |
+| REL-07 | Restart application and repeat smoke tests | Healthy application and passing checks | 6/6 passed | Pass |
+| REL-08 | Remove containers without deleting volume, recreate without build | Healthy services and retained records | 6/6 smoke checks passed; original records retained | Pass |
+| REL-09 | Build Trial 2 with temporary heading change | Distinct image and passing checks | Build 2.6 s; distinct image; 6/6 passed | Pass |
+| REL-10 | Restore source and redeploy Trial 1 without build | Original image and data retained | Original image ID matched; 6/6 passed; original records retained | Pass |
+| REL-11 | Confirm authenticated browser message delivery without refresh in release | Messages arrive automatically | Not explicitly confirmed for containerized release | Not Verified |
+| REL-12 | Verify public cloud deployment | Hosted application passes acceptance checks | Hosting not performed at time of this verification | Not Verified |
+
+The six smoke checks verify frontend HTML (200), health (200), database readiness (200), unauthenticated current-user access (401), unknown API route (404), and Engine.IO polling handshake (200). The handshake does not independently verify authenticated messaging. The regression suite includes the added database readiness assertions. ISSUE-05 is addressed for this release by explicit bcrypt script approval and successful strict installation; the development dependency audit findings remain.
+
+### Persistence and rollback evidence
+
+| Collection | Before restart | After container recreation | After rollback |
+|---|---:|---:|---:|
+| Users | 2 | 2 | 2 |
+| Messages | 3 | 3 | 3 |
+| Teams | 32 | 32 | 32 |
+| Matchups | 272 | 272 | 272 |
+
+Read-only MongoDB queries confirmed that both original user ObjectIds, both favorite team references, and all three original message ObjectIds matched before and after recreation and rollback. The named volume `bkb-release_release-data` remained present.
+
+- Trial 1 image ID: `sha256:74f1d19e14d900590e413b720cab2d347e25395db0e4fe6e8ca6dff586ab45a6`
+- Trial 2 image ID: `sha256:d1fb822b5fd4b825a64bbed5dabb41c743d36451fbb6d9c59464882b2df62eca`
+
+Trial 1 was restored with `up -d --no-build --wait` and its original image ID matched exactly. The temporary heading change was restored without committing it. Visual confirmation of the changed and restored headings was not recorded. Git whitespace validation passed and the working tree was clean.
+
+These results establish local containerized operation, persistence of the inspected records, and image rollback. They do not establish public hosting, database backup recovery, comprehensive security testing, or complete MVP compliance. Existing requirements traceability classifications remain unchanged.
