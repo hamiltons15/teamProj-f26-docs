@@ -1,53 +1,47 @@
-# cps490-26f-team21-docs
+# Ball Knowledge Bulletin — Team 21
 
-## Team Roster:
+## Team Members
 
-_Ash Ahmed Abdullah F AlHarbi_
-- GitHub: AshAlharbi
+- Ash Ahmed Abdullah F AlHarbi — AshAlharbi
+- Sebastien Finch — SebasFinch
+- Sean Hamilton — hamiltons15
+- Jeremy Sowder — sowderj1
 
-_Sebastien Finch_
-- GitHub: SebasFinch
+## Project Overview
 
-_Sean Hamilton_
-- GitHub: hamiltons15
+Ball Knowledge Bulletin is a sports networking application developed using the MERN stack (MongoDB, Express, React, and Node.js) and Socket.IO. Registered users can select a favorite NFL team, view personalized schedules, scores, and results, and participate in real-time group discussions associated with individual NFL matchups.
 
-_Jeremy Sowder_
-- GitHub: sowderj1
+The team selected Option 2 (Original MERN Stack Project). The initial minimum viable product focuses exclusively on the NFL.
 
----
+## Project Repository
 
-## Pathway Selection:
+The application source code, dependencies, configuration, and setup instructions are maintained in the [Team 21 Code Repository](https://github.com/UD-CPS490-26F/cps490-26f-team21-code).
 
-- Option 2 (Original MERN Stack Project)
+## Engineering Documentation
 
----
+This repository contains the engineering documentation developed throughout the planning, implementation, integration, and verification of Ball Knowledge Bulletin.
 
-## Pathway Concept:
+| Deliverable | Description |
+| --- | --- |
+| [D00 — Updated Statement of Work](docs/SoW/StatementOfWork-v2.md) | Defines the project purpose, scope, deliverables, responsibilities, schedule, risks, acceptance criteria, and final project changes. |
+| [Project Gantt Chart](diagrams/gantts/project-gantt.png) | Visual representation of the planned project schedule and milestones. |
+| [D01 — Requirements Engineering](requirements/requirements-v2.md) | Defines functional and non-functional requirements, acceptance criteria, and verification traceability. |
+| [D02 — Diagrams and Analysis](diagrams/sequence/analysis.md) | Describes system interactions, engineering decisions, and requirements traceability. |
+| [D03 — Verification Documentation](docs/Verification/verification.md) | Documents testing procedures, expected and actual results, verification evidence, and known limitations. |
+| [D04 — Ethics Reflection](docs/Ethics/ethics-reflection.md) | Evaluates the ethical impacts of the application and associated mitigation strategies. |
 
-- A sports networking application that sets out to provide users with a personalized sports dashboard, multiple sporting updates, and user interaction based on team affiliation through online public group messaging. The different sporting leagues that would be featured include the NFL, NBA, MLB, and UFC. Users will also be permitted to register and maintain identifiable accounts. The application will display lists of scores/results for games/events in multiple sporting leagues. Users will also be able to join global group messaging chats for games/cards between two teams/fighters. Lastly, the application will provide an easily usable user interface where registered users can send and receive messages from other users.
+## Editable and Rendered Diagrams
 
----
+- [Gantt Chart Source](diagrams/gantts/project-gantt.mmd)
+- [Rendered Gantt Chart](diagrams/gantts/project-gantt.png)
+- [Sequence Diagram Source](diagrams/sequence/sequence-v2.puml)
+- [Rendered Sequence Diagram](diagrams/sequence/sequence-v2.svg)
 
-## Preliminary Scope:
+## Original Engineering Documents
 
-- Opening Documentation.
-- Implementation of Graphical User Interface (GUI): the personalized sports dashboard which will display scores, results, and upcoming events. Allowing for filtering by the specific sport that we implement.
-- Implementation of score tracking capabilities: retrieving info from an external sports data source, displaying available scores, and handling incomplete or unavailable information.
-- Implementation of messaging capabilities: authenticated users join specific chatrooms that correlate to the sport and team they choose. They will be able to send and receive messages and retrieve persisted discussion history.
-- Final Documentation.
+The original documents are retained to preserve the project's engineering history.
 
-### Scope and feasibility: 
-This is more than a static site because it combines authenticated accounts, user preferences, external API integration, persistent messages, and interactive communication. Technical challenges include authentication, sports data integration, database relationships, message delivery, and front/backend coordination. Our four-person team will build incrementally, prioritizing a functional MERN foundation, authentication, a personalized dashboard, sports data integration, and event-based messaging. Additional features and a polished UI will depend on testing results and time.
-
----
-
-## Pathway-Specific Acknowledgement:
-
-### How will it use the MERN Stack:
-
-- MongoDB: Persistent user accounts, favorite teams, global discussion rooms, message history
-- Express: Implement backend API routes for authentication, sports data, and messaging. Also validating requests and enforcing access restrictions. 
-- React: Building an interactive login, registration, dashboard, and discussion interfaces. Also, will update views as the data changes, like new messages or updated scores. 
-- Node.js: Run the backend server and Express app, communicate with MongoDB, retrieve sports data, and help support front/backend communication.
-
----
+- [Original TEAM-02 Statement of Work](docs/SoW/StatementOfWork.md)
+- [Original Requirements Engineering](requirements/requirements.md)
+- [Original Sequence Diagram Source](diagrams/sequence/sequence.puml)
+- [Original Rendered Sequence Diagram](diagrams/sequence/sequence.svg)
