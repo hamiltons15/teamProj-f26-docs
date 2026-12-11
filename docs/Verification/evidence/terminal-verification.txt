@@ -1,0 +1,72 @@
+Ball Knowledge Bulletin — D03 Terminal Verification Evidence
+Date: December 10, 2026
+Application commit: 689d21f276e7f979fa6bb6f67bdd4eba3b291ad9
+
+This file consolidates recorded tester results and selected response excerpts.
+It is not an original uninterrupted terminal transcript.
+
+1. Automated tests and build
+Commands: npm ci; npm test; npm run build --workspace client
+Recorded results: 96 passed, 0 failed, 0 cancelled, 0 skipped, 0 todo.
+Test duration: 12498.747984 ms.
+Vite 8.3.8: 55 modules transformed; build completed in 520 ms.
+MongoDB running; working tree clean.
+
+2. Database integrity (DATA-01 through DATA-17)
+Read only inspection using docker compose exec -T mongo mongosh bkb --quiet.
+League value: nfl. Teams: 32. Distinct team identifiers: 32.
+Matchups: 272. Weeks 1 through 18 counts:
+16,16,16,16,15,14,14,14,15,14,13,16,14,15,16,16,16,16.
+Statuses: 193 final, 1 in_progress, 78 scheduled.
+Duplicate matchup identifiers, invalid team references and invalid thread
+associations: no results.
+Missing required team fields, missing required matchup fields, matchups outside
+weeks 1 through 18, identical teams, missing final scores, scheduled games
+with scores, and invalid thread windows: zero each.
+Sample team: Arizona Cardinals, externalId 22.
+Sample matchup: externalId 401872656, season 2026, week 1,
+away score 10, home score 13, final.
+Initial league filter NFL returned zero; corrected to stored value nfl.
+This was a query correction, not an application defect.
+
+3. API verification (API-01 through API-08)
+GET /api/health: {"status":"ok","db":"connected"}
+GET /api/teams: 32 teams.
+GET /api/matchups/current: {"season":2026,"week":14}
+GET /api/matchups?season=2026&week=1: 16 matchups.
+Sample matchup: Patriots 10, Seahawks 13, externalId 401872656.
+Start: 2026-09-10T00:20:00Z.
+Thread opens: 2026-09-08T07:00:00Z.
+Thread closes: 2026-09-15T07:00:00Z.
+GET /api/matchups?season=2026&week=18: 16 matchups.
+Noninteger week and missing parameters: HTTP 400,
+{"error":"season and week must be integers"}
+
+4. Database failure and recovery (ERR-01 through ERR-07)
+docker compose stop mongo
+Health: HTTP 200, {"status":"ok","db":"disconnected"}
+Current week: HTTP 503, {"error":"Database unavailable."}
+docker compose start mongo
+Health: HTTP 200, {"status":"ok","db":"connected"}
+Current week: HTTP 200, {"season":2026,"week":14}
+Recovery occurred without restarting backend.
+
+5. Provider validation (ERR-08 through ERR-12)
+Separate Node.js process; mocked fetch returned HTTP 503.
+fetchTeams: ESPN teams request failed: 503
+fetchMatchups: ESPN scoreboard request failed: 503
+fetchWeekOneStartDate: ESPN Week Calendar Request Failed: 503
+toMatchup({id:"invalid-test"}):
+Cannot read properties of undefined (reading '0')
+Malformed record rejection: Fail.
+Frontend notification during provider outage: Not Verified.
+
+6. Dependency audit
+npm audit: 2 vulnerabilities (1 low, 1 critical).
+npm audit --omit=dev: 0 reported vulnerabilities.
+npm ls cross-spawn minimatch: development dependency chain through ESLint.
+cross-spawn 7.0.6: Windows specific injection advisories
+GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f.
+minimatch 11.0.9: GHSA-3924-r96c-gp9w.
+bcrypt 6.0.0: installation script approval warning; authentication tests passed.
+No dependency fixes applied.
